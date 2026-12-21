@@ -1,11 +1,15 @@
 <?php
+require_once "inc/utils.inc.php";
 function renderArtistCard(array $artirtsData): string{
     $name = $artirtsData["name"];
     $cover = $artirtsData["cover"];
+    $id = $artirtsData["id"];
     return <<<HTML
         <div>
-                <img src="$cover" alt="cover">
-                <div>$name</div>
+                <a href="/artist.php?id=$id">
+                    <img src="$cover" alt="cover">
+                    <div>$name</div>
+                </a>
         </div>
     HTML;
 }
@@ -17,6 +21,7 @@ function renderArtistProfil(array $dataAlbum, array $dataSong, array $dataArtist
     $artistName = $dataArtist["name"];
     $artistCover = $dataArtist["cover"];
     $artistListeners = $dataArtist["monthly_listeners"];
+    $artistListeners = artistListenersFormat($artistListeners);
     $artistPrint =<<<HTML
         <img  width=100px heigth=100px alt="cover album" src="$artistCover" >
         <h1>$artistName</h1>
@@ -38,10 +43,12 @@ function renderArtistProfil(array $dataAlbum, array $dataSong, array $dataArtist
     foreach ($dataAlbum as $album) {
         $cover =$album["cover"];
         $nameAlbum = $album["name"];
+        $releaseAlbum = substr($album["release_date"], 0, 10);
         $albumPrintTemp  = <<<HTML
         <div class="album">
             <img  width=40px heigth=40px class="album-cover" alt="cover" src="$cover">
             <p class="album-name">$nameAlbum</p>
+            <p class="album-name">$releaseAlbum</p>
         </div>
         HTML;
         $albumPrint .= $albumPrintTemp;

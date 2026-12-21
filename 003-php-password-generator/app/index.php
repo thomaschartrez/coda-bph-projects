@@ -20,18 +20,25 @@ function generatedSelectOptions(int $select): string{
     return $strselect;
 }
 
-
-
 /**
  * cette foncton retourne un charactere aleatoire d une chaine
  * @param string liste les charactere a tiré
  * @return string charactere tiré
  */
 function return_char(string $str): string{
-    $index = rand(0, strlen($str) -1);
+    $index = random_int(0, strlen($str) -1);
     return $str[$index];
 }
 
+/**
+ * Summary of create_mdp   cree un mot de passe
+ * @param int $upper option d obligation de majuscule
+ * @param int $lower option d obligation de minuscule
+ * @param int $spec option d obligation de caractere special
+ * @param int $chiffre aption d obligation de chiffre
+ * @param int $lenght longueur du mot de pass demander
+ * @return string retourne le mot de pass ou une chaine vide si il n y a aucune option
+ */
 function create_mdp(int $upper,int $lower, int $spec, int $chiffre, int $lenght ){
     if ($upper === 0 && $lower === 0  && $spec === 0  && $chiffre === 0 ){
         return "";
@@ -57,7 +64,10 @@ function create_mdp(int $upper,int $lower, int $spec, int $chiffre, int $lenght 
     for ($j = $i; $j < $lenght; $j++){
         $mdp .= return_char("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!\"#$%&'()*+,-./:;<=>?@[\]^_`{|}~");
     }
-    $mdp = str_shuffle($mdp);
+    for ($i = strlen($mdp) - 1; $i > 0; $i--) {
+        $j = random_int(0, $i);
+        [$mdp[$i], $mdp[$j]] = [$mdp[$j], $mdp[$i]];
+    }
     return $mdp;
 }
 
@@ -90,6 +100,10 @@ if ($motdepasse === ""){
     $alert = "<p class=alert>WRONG INPUT please select at least one option</p>";
 }
 
+$motdepasseHtml = htmlspecialchars($motdepasse, ENT_QUOTES, 'UTF-8');
+$mdphtml = <<<html
+                <p class="mdp">$motdepasseHtml</p>
+html;
 $html = <<<HTML
         <!doctype html>
         <html lang="fr">
@@ -187,7 +201,7 @@ $html = <<<HTML
         <main class="box">
             <section class="section-mdp">
                 <h1>Mot de passe</h1>
-                <p class="mdp">$motdepasse</p>
+                $motdepasseHtml
             </section>
 
             <form method="post" action"/"">

@@ -18,6 +18,33 @@ function formatDuration(int $seconds): string{
     return sprintf('%02d : %02d', $min, $rest);
 }
 
+function artistListenersFormat(int $artistListeners): string{
+    if ($artistListeners > 1000000){
+        $listeners = (int)($artistListeners / 1000000);
+        $decimal =   (int)($artistListeners / 100000) - ((int)(($artistListeners / 1000000)) *10);
+        return "$listeners.$decimal M" ;
+    }
+    if ($artistListeners > 1000){
+        $listeners = $artistListeners / 1000;
+        $decimal =   (int)($artistListeners / 100) - ((int)(($artistListeners / 1000)) *10);
+        return "$listeners.$decimal. K" ;
+    }
+    return $artistListeners;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function globalcss(): string{
     $rawCSS = <<<CSS
     * {
@@ -48,7 +75,7 @@ function globalcss(): string{
         list-style: none;
     }
 
-    ul > div {
+    ul > div > a {
         display: flex;
         flex-direction: column;
         gap: 14px;
@@ -71,7 +98,7 @@ function globalcss(): string{
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
-    ul > div > div {
+    ul > div > div  {
         font-size: 15px;
         font-weight: 600;
         color: #ffffff;
