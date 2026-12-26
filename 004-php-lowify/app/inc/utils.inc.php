@@ -1,6 +1,7 @@
 <?php
 function handleError(string $message): void{
-    echo $message;
+  $error = "/error.php?message=" .urlencode($message);
+  header( "Location:" . $error);
     exit;
 }
 
@@ -10,7 +11,17 @@ function validateIntInput(mixed $input):null|int{
     $validatedInt = filter_var($sanitized, FILTER_VALIDATE_INT);
     
     return $validatedInt !== false ? (int) $validatedInt : null;
+
 }
+
+
+function validateStringInput(mixed $input):null|string{
+    $sanitized = htmlspecialchars($input ?? "");
+
+    return $sanitized !== false ? (string) $sanitized : null;
+
+}
+
 
 function formatDuration(int $seconds): string{
     $min = intdiv($seconds, 60);

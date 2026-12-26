@@ -17,7 +17,12 @@ try {
 }
 
 // artist ID
-$artistId = validateIntInput($_GET["id"]);
+if (isset($_GET["id"])){
+  $artistId = validateIntInput($_GET["id"]);
+}
+else{
+  $artistId = null; 
+}
 
 if (true === is_null($artistId)) {
     handleError("ID d'artiste invalide ou mal formatté passé en paramètre.");
