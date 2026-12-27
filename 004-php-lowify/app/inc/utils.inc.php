@@ -2,7 +2,7 @@
 function handleError(string $message): void{
   $error = "/error.php?message=" .urlencode($message);
   header( "Location:" . $error);
-    exit;
+  exit;
 }
 
 function validateIntInput(mixed $input):null|int{

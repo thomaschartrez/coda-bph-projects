@@ -15,10 +15,6 @@ else {
   $error = "message vide aucune erreur enregistré";
 }
 
-// header('Location: /artists.php/');
-// exit;
-
-
 $html =<<<HTML
     erreur :$error
 HTML;
@@ -26,7 +22,7 @@ HTML;
 $rawCSS = globalcss();
 
 
-echo new HTMLPage("Lowify - Artistes")
+echo new HTMLPage("Lowify - error")
     ->addRawStyle($rawCSS)
     ->setupNavigationTransition()
     ->addContent($html)
