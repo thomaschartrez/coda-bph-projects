@@ -14,11 +14,62 @@ function renderArtistCard(array $artirtsData): string{
     HTML;
 }
 
+function renderSearch(array $dataArtists, array $dataAlbums,array $dataSongs):string{
+  $artistPrint = "";
+  $albumPrint = "";
+  $songPrint = "";
+
+ foreach($dataAlbums as $album){
+      $name = $album["name"];
+      $id = $album["id"];
+      $temp =<<<HTML
+      <div>
+          <a href="album.php?id=$id">
+            <p>$name</p>
+          </a>
+      </div>
+      HTML;
+    $albumPrint .= $temp;
+  }
+  
+  foreach($dataSongs as $song){
+      $name = $song["name"];
+      $temp =<<<HTML
+      <div>
+            <p>$name</p>
+      </div>
+      HTML;
+    $songPrint .= $temp;
+  } 
+  
+  foreach($dataArtists as $artist){
+      $name = $artist["name"];
+      $id = $artist["id"];
+      $temp =<<<HTML
+      <div>
+          <a href="artist.php?id=$id">
+            <p>$name</p>
+          </a>
+      </div>
+      HTML;
+    $artistPrint .= $temp;
+  }
+  return "artistes :" . $artistPrint . "album :" . $albumPrint . " songs :" . $songPrint;
+}
+
+    
+
 function renderIndex(array $dataArtists, $dataNewestAlbum, $dateBestAlbum):string{
   $artistPrint = "";
   $newestAlbumPrint = "";
   $bestAlbumPrint = "";
-  
+
+  $search =<<<HTML
+    <form action="/search.php" method="GET">
+        <textarea name="search" rows="1"></textarea>
+      <button type=submit>send</button>
+    </form>
+  HTML; 
   foreach($dataArtists as $artist){
     $name = $artist["name"];
     $id = $artist["id"];
@@ -53,9 +104,9 @@ function renderIndex(array $dataArtists, $dataNewestAlbum, $dateBestAlbum):strin
         </a>
       </div>
     HTML;
-    $newestAlbumPrint .= $temp;
+    $bestAlbumPrint .= $temp;
   }
-  return $artistPrint . $newestAlbumPrint;
+  return $search . $artistPrint . $newestAlbumPrint . $bestAlbumPrint;
 
 }
 
